@@ -1,0 +1,16 @@
+resource "google_database_migration_service_mapping_rule" "{{$.PrimaryResourceId}}" {
+  location                = "us-central1"
+  conversion_workspace_id = "{{index $.Vars "conversion_workspace_id"}}"
+  mapping_rule_id         = "{{index $.ResourceIdVars "mapping_rule_id"}}"
+  state                   = "ENABLED"
+  rule_scope              = "DATABASE_ENTITY_TYPE_TABLE"
+  rule_order              = 1
+
+  filter {
+    entities = ["my_schema.old_table"]
+  }
+
+  single_entity_rename {
+    new_name = "new_table"
+  }
+}

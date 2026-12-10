@@ -1,0 +1,17 @@
+resource "google_database_migration_service_mapping_rule" "{{$.PrimaryResourceId}}" {
+  location                = "us-central1"
+  conversion_workspace_id = "{{index $.Vars "conversion_workspace_id"}}"
+  mapping_rule_id         = "{{index $.ResourceIdVars "mapping_rule_id"}}"
+  display_name            = "Rename table rule"
+  state                   = "DISABLED"
+  rule_scope              = "DATABASE_ENTITY_TYPE_TABLE"
+  rule_order              = 2
+
+  filter {
+    entities = ["my_schema.source_table"]
+  }
+
+  single_entity_rename {
+    new_name = "renamed_table"
+  }
+}
